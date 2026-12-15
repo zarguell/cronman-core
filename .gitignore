@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+logs/
+state/
+
+# Job configs may hold local settings or secret values; only the example is
+# tracked. Add job configs with `git add -f` when they contain no secrets.
+config/*.env
+!config/example.env
+
+.DS_Store

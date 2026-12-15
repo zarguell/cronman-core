@@ -1,0 +1,8 @@
+# cron.d/example — run the example job hourly at :05.
+# Template: deploy.sh renders {{HOME}}, {{USER}}, {{CRONMAN_ROOT}}.
+# Keep one physical line per schedule entry; cron.d has no line continuation.
+SHELL=/bin/bash
+PATH={{HOME}}/.local/bin:/usr/local/bin:/usr/bin:/bin
+HOME={{HOME}}
+
+5 * * * * {{USER}} {{CRONMAN_ROOT}}/bin/cronman run example >> {{CRONMAN_ROOT}}/logs/example/cron.log 2>&1

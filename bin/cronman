@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# cronman CLI shim — absolute-path entry point for cron entries.
+# cron runs with an arbitrary cwd; PYTHONPATH makes the package importable.
+set -euo pipefail
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}"
+
+PY="${CRONMAN_PYTHON:-}"
+if [[ -z "$PY" && -x "$REPO/.venv/bin/python" ]]; then
+    PY="$REPO/.venv/bin/python"
+fi
+if [[ -z "$PY" ]]; then
+    PY="python3"
+fi
+exec "$PY" -m cronman.cli "$@"
